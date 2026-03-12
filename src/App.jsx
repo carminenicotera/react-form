@@ -13,19 +13,29 @@ const titles = [
 function App() {
 
   const [newTitle, setNewTitle] = useState('')
+  const [title, setTitle] = useState(titles)
+
+  function handleTitle(e) {
+    e.preventDefault()
+    //console.log(e);
+    //console.log(newTitle);
+    setTitle([newTitle, ...title])
+    //console.log(title);
+    setNewTitle('')
+  }
 
   return (
     <>
       <div className="form-list">
 
-        <form>
-          <input type="text" value={newTitle} onChange={ e => setNewTitle(e.target.value)} placeholder="type a title"/>
+        <form onSubmit={ handleTitle }>
+          <input type="text" value={ newTitle } onChange={ e => setNewTitle(e.target.value) } placeholder="type a title" />
           <button type="submit">send</button>
         </form>
 
-        <ul className="aricle-list">
+        <ul className="article-list">
           {
-            titles.map((title, index) => (
+            title.map((title, index) => (
               <li key={ index }>
                 { title }
               </li>
