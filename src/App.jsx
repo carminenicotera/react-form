@@ -1,3 +1,4 @@
+import { useState } from "react"
 const titles = [
   "10 abitudini mattutine che cambiano davvero la tua produttività",
   "Come l'intelligenza artificiale sta trasformando il lavoro creativo",
@@ -11,19 +12,27 @@ const titles = [
 
 function App() {
 
-
+  const [newTitle, setNewTitle] = useState('')
 
   return (
     <>
-      <ul className="aricle-list">
-        {
-          titles.map((title, index) => (
-            <li key={index}>
-              {title}
-            </li>
-          ))
-        }
-      </ul>
+      <div className="form-list">
+
+        <form>
+          <input type="text" value={newTitle} onChange={ e => setNewTitle(e.target.value)} placeholder="type a title"/>
+          <button type="submit">send</button>
+        </form>
+
+        <ul className="aricle-list">
+          {
+            titles.map((title, index) => (
+              <li key={ index }>
+                { title }
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </>
   )
 }
