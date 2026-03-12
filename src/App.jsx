@@ -24,6 +24,12 @@ function App() {
     setNewTitle('')
   }
 
+  function removeTitle(i) {
+    const filteredTitles = title.filter((title, index) => index != i)
+    console.log(filteredTitles);
+    setTitle(filteredTitles)
+  }
+
   return (
     <>
       <div className="form-list">
@@ -38,6 +44,7 @@ function App() {
             title.map((title, index) => (
               <li key={ index }>
                 { title }
+                <button onClick={() => removeTitle(index)}>🗑️</button>
               </li>
             ))
           }
